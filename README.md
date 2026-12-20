@@ -30,3 +30,18 @@ is built around three cheap paths:
    more use `str(count).encode()`.
 
 No imports beyond `os`, no lookup tables to build at startup.
+
+## Running it
+
+The program takes no command-line arguments; it uses fixed paths. Put a
+single input file in `/input/` (named `<id>.in`, one line of lowercase
+letters), then run:
+
+```sh
+python3 main.py
+```
+
+It reads that file, strips any trailing CR/LF, and writes the encoding
+(followed by a newline) to `/output/<id>.out`, creating `/output/` first
+if it does not exist. For example, `/input/sample.in` containing `aaabbc`
+produces `/output/sample.out` containing `a3b2c1`.
